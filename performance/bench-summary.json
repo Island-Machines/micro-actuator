@@ -1,0 +1,324 @@
+{
+  "actuator": "Micro Actuator 54.54:1 Two-Stage Planetary",
+  "test_date": "2026-12-15",
+  "hardware": {
+    "motor": "BE4108 380KV BLDC (11 pole pairs)",
+    "gearbox": "Two-stage planetary 7.385^2:1 = 54.538225:1",
+    "controller_bench": "ESP32 FOC 20A (5437314A_P888_260708, IR2104 + INA240, 0.02 ohm inline shunts, fw 1.3-micro)",
+    "controller_robot_target": "Isla JD-1 (17.2 A continuous, 22.2 V 6S)",
+    "encoder": "DengFOC AS5047P 14-bit SPI absolute magnetic encoder (16384 CPR, 4 MHz SPI)",
+    "bench_vbus_V": {
+      "value": 24.0,
+      "tag": "MEAS",
+      "note": "Bench DC-DC supply set to 24.0 V (board has PIN_VBUS=-1)"
+    },
+    "bench_current_sense_range_A": {
+      "value": 1.65,
+      "tag": "CALC",
+      "note": "1.65 V / (0.02 ohm * 50 V/V)"
+    },
+    "bench_firmware_current_cap_A": {
+      "value": 1.485,
+      "tag": "DS",
+      "note": "0.9 * 1.65 A sense range"
+    },
+    "bench_foc_loop_us": {
+      "value": 142.5,
+      "tag": "MEAS",
+      "note": "7.02 kHz active MT2 foc_current loop"
+    },
+    "phase_resistance_motor_ohm": {
+      "value": 0.193,
+      "tag": "DS"
+    },
+    "effective_stall_resistance_ohm": {
+      "value": 0.2614,
+      "stderr": 0.0127,
+      "tag": "MEAS",
+      "note": "Slope dVq/dIq across 11 blocked stall points (-0.25..-1.45 A); validates AMP_GAIN=50"
+    },
+    "lever_arm_length_mm": {
+      "value": 100.2,
+      "contact_pad_mm": 103.5,
+      "overall_mm": 112.6,
+      "tag": "MEAS",
+      "note": "Measured via Pocket 3 against steel ruler (pocket3_now.jpg)"
+    }
+  },
+  "gear_ratio_and_accuracy": {
+    "nominal_ratio": {
+      "value": 54.538225,
+      "tag": "DS",
+      "note": "7.385^2:1"
+    },
+    "measured_optical_ratio_3rev": {
+      "value": 54.54932,
+      "error_pct": 0.0203,
+      "tag": "MEAS"
+    },
+    "optical_3rev_cyclic_rms_deg": {
+      "value": 0.705,
+      "tag": "MEAS"
+    },
+    "bare_optical_repeatability_cw_1sigma_deg": {
+      "value": 0.0136,
+      "tag": "MEAS"
+    },
+    "bare_optical_repeatability_ccw_1sigma_deg": {
+      "value": 0.0183,
+      "tag": "MEAS"
+    },
+    "bare_encoder_repeatability_cw_1sigma_deg": {
+      "value": 0.0013,
+      "tag": "MEAS"
+    },
+    "bare_encoder_repeatability_ccw_1sigma_deg": {
+      "value": 0.0027,
+      "tag": "MEAS"
+    },
+    "bare_optical_unloaded_lost_motion_deg": {
+      "value": 0.0492,
+      "arcmin": 2.95,
+      "tag": "MEAS"
+    }
+  },
+  "electromagnetic_and_torque": {
+    "back_emf_output_V_per_rad_s": {
+      "value": 0.8678,
+      "stderr": 0.008,
+      "tag": "MEAS",
+      "note": "SVPWM phase-peak |V|-R_eff*Iq across +-0.25..+-3.0 rad/s"
+    },
+    "measured_motor_kv_rpm_per_V": {
+      "value": 346.5,
+      "nominal_kv": 380.0,
+      "tag": "MEAS"
+    },
+    "motor_torque_constant_Nm_per_A": {
+      "value": 0.02387,
+      "tag": "CALC",
+      "note": "1.5 * Ke_phase_peak (amplitude-invariant FOC Iq)"
+    },
+    "output_torque_constant_Nm_per_A": {
+      "value": 1.3017,
+      "tag": "CALC",
+      "note": "1.5 * Ke_out (electromagnetic output torque per FOC peak Iq amp)"
+    },
+    "bench_verified_stall_current_A": {
+      "value": 1.443,
+      "tag": "MEAS"
+    },
+    "bench_verified_stall_em_torque_Nm": {
+      "value": 1.878,
+      "tag": "CALC"
+    },
+    "bench_verified_stall_net_torque_Nm": {
+      "value": 1.551,
+      "tag": "CALC"
+    },
+    "rated_stall_net_torque_17_2A_Nm": {
+      "value": 22.062,
+      "em_torque_Nm": 22.389,
+      "tag": "CALC",
+      "note": "Projected at 17.2 A Isla JD-1 continuous current rating"
+    },
+    "motor_constant_output_Nm_per_sqrtW": {
+      "value": 2.38,
+      "tag": "CALC"
+    }
+  },
+  "friction_and_dynamics": {
+    "coulomb_friction_Nm": {
+      "value": 0.3277,
+      "stderr": 0.0147,
+      "current_A": 0.2517,
+      "tag": "MEAS"
+    },
+    "viscous_damping_Nms_per_rad": {
+      "value": 0.1002,
+      "stderr": 0.0073,
+      "current_A_per_rad_s": 0.0769,
+      "tag": "MEAS"
+    },
+    "torque_ripple_1rads_rms_Nm": {
+      "value": 0.0679,
+      "tag": "MEAS"
+    },
+    "reflected_inertia_armature_kgm2": {
+      "value": 0.02352,
+      "ols_mean_kgm2": 0.02331,
+      "harmonic_spread_pct": 14.67,
+      "ols_spread_pct": 5.71,
+      "tag": "MEAS",
+      "per_frequency": [
+        {
+          "freq_hz": 1.0,
+          "vel_amp_rad_s": 1.477,
+          "armature_harmonic_kgm2": 0.02567,
+          "armature_ols_kgm2": 0.02417
+        },
+        {
+          "freq_hz": 1.6,
+          "vel_amp_rad_s": 0.876,
+          "armature_harmonic_kgm2": 0.02266,
+          "armature_ols_kgm2": 0.02284
+        },
+        {
+          "freq_hz": 2.4,
+          "vel_amp_rad_s": 0.534,
+          "armature_harmonic_kgm2": 0.02222,
+          "armature_ols_kgm2": 0.02291
+        }
+      ]
+    },
+    "low_load_gearbox_stiffness_Nm_per_rad": {
+      "value": 39.8,
+      "Nm_per_deg": 0.69,
+      "load_range_Nm": "0.65-1.88",
+      "total_windup_deg": 2.094,
+      "unload_residual_deg": 0.806,
+      "opt_housing_pitch_deg": 0.559,
+      "tag": "MEAS",
+      "note": "Low-torque seating regime (~8.5% of 22.1 N.m rating) on 3D-printed two-stage planetary housing"
+    }
+  },
+  "speed_envelopes": {
+    "bench_esp32_continuous_cw_rad_s": {
+      "value": 5.934,
+      "tag": "MEAS"
+    },
+    "bench_esp32_continuous_ccw_rad_s": {
+      "value": 6.691,
+      "tag": "MEAS"
+    },
+    "bench_esp32_note": "On ESP32 FOC 20A (7.0 kHz loop, 1.65 A sense range, no MI feedforward), uncompensated d-axis phase lag above ~550 Hz electrical drives Id into the 1.65 A overcurrent trip past 6.69 rad/s.",
+    "envelope_24V_17_2A": {
+      "vbus_V": 24.0,
+      "current_limit_A": 17.2,
+      "resistance_ohm": 0.2614,
+      "svpwm_phase_peak_V": 13.856,
+      "no_load_speed_rad_s": 15.5313,
+      "no_load_speed_rpm": 148.31,
+      "corner_speed_rad_s": 10.7858,
+      "corner_speed_rpm": 103.0,
+      "em_stall_torque_Nm": 22.389,
+      "net_stall_torque_Nm": 22.062,
+      "peak_mech_power_W": 226.2,
+      "stall_copper_power_W": 85.65,
+      "tag": "CALC"
+    },
+    "envelope_22_2V_6S_17_2A": {
+      "vbus_V": 22.2,
+      "current_limit_A": 17.2,
+      "resistance_ohm": 0.2614,
+      "svpwm_phase_peak_V": 12.817,
+      "no_load_speed_rad_s": 14.3609,
+      "no_load_speed_rpm": 137.14,
+      "corner_speed_rad_s": 9.5883,
+      "corner_speed_rpm": 91.56,
+      "em_stall_torque_Nm": 22.389,
+      "net_stall_torque_Nm": 22.062,
+      "peak_mech_power_W": 202.0,
+      "stall_copper_power_W": 85.65,
+      "tag": "CALC"
+    },
+    "envelope_12V_17_2A": {
+      "vbus_V": 12.0,
+      "current_limit_A": 17.2,
+      "resistance_ohm": 0.2614,
+      "svpwm_phase_peak_V": 6.928,
+      "no_load_speed_rad_s": 7.7286,
+      "no_load_speed_rpm": 73.8,
+      "corner_speed_rad_s": 2.8022,
+      "corner_speed_rpm": 26.76,
+      "em_stall_torque_Nm": 22.389,
+      "net_stall_torque_Nm": 22.062,
+      "peak_mech_power_W": 66.0,
+      "stall_copper_power_W": 85.65,
+      "tag": "CALC"
+    }
+  },
+  "step_responses": {
+    "bare_mt2_foc_current": {
+      "10deg": {
+        "cmd_deg": 10.0,
+        "rise_10_90_ms": 170.4,
+        "settle_2pct_ms": 294.4,
+        "overshoot_pct": 0.0,
+        "final_deg": 9.991,
+        "peak_vel_rad_s": 1.185,
+        "peak_iq_a": 0.734
+      },
+      "30deg": {
+        "cmd_deg": 30.0,
+        "rise_10_90_ms": 227.8,
+        "settle_2pct_ms": 804.4,
+        "overshoot_pct": 0.0,
+        "final_deg": 29.486,
+        "peak_vel_rad_s": 2.408,
+        "peak_iq_a": 0.916
+      },
+      "90deg": {
+        "cmd_deg": 90.0,
+        "rise_10_90_ms": 378.4,
+        "settle_2pct_ms": null,
+        "overshoot_pct": 22.73,
+        "final_deg": 94.958,
+        "peak_vel_rad_s": 4.117,
+        "peak_iq_a": 1.199
+      },
+      "90deg_mlv80": {
+        "cmd_deg": 90.0,
+        "rise_10_90_ms": 831.2,
+        "settle_2pct_ms": 1199.6,
+        "overshoot_pct": 0.0,
+        "final_deg": 89.538,
+        "peak_vel_rad_s": 1.721,
+        "peak_iq_a": 0.818
+      }
+    },
+    "white_arm_100mm_stage1": {
+      "10deg": {
+        "cmd_deg": 10.0,
+        "rise_10_90_ms": 186.4,
+        "settle_2pct_ms": 298.4,
+        "overshoot_pct": 0.37,
+        "final_deg": 10.036,
+        "peak_vel_rad_s": 1.019,
+        "peak_iq_a": 1.249
+      },
+      "30deg": {
+        "cmd_deg": 30.0,
+        "rise_10_90_ms": 335.4,
+        "settle_2pct_ms": 632.9,
+        "overshoot_pct": 0.0,
+        "final_deg": 29.982,
+        "peak_vel_rad_s": 1.566,
+        "peak_iq_a": 1.701
+      },
+      "90deg": {
+        "cmd_deg": 90.0,
+        "rise_10_90_ms": 662.2,
+        "settle_2pct_ms": 970.2,
+        "overshoot_pct": 1.05,
+        "final_deg": 89.203,
+        "peak_vel_rad_s": 2.199,
+        "peak_iq_a": 1.933
+      },
+      "90deg_mlv80": {
+        "cmd_deg": 90.0,
+        "rise_10_90_ms": 858.4,
+        "settle_2pct_ms": 1237.0,
+        "overshoot_pct": 0.07,
+        "final_deg": 90.024,
+        "peak_vel_rad_s": 1.565,
+        "peak_iq_a": 1.799
+      }
+    }
+  },
+  "not_measured": [
+    "high_torque_stall_above_1_45A_hardware_shunt_limit",
+    "thermal_rise_no_ntc_thermistors_fitted",
+    "external_load_cell_force_calibration"
+  ]
+}

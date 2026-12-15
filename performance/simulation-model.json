@@ -1,0 +1,180 @@
+{
+  "format": "odrive-actuator-bench/simulation-model",
+  "version": 1,
+  "actuator": "Micro Actuator (54.54:1 Two-Stage Planetary)",
+  "created": "2026-12-15T18:13:38",
+  "conditions": {
+    "battery_voltage_V": 22.2,
+    "bench_test_voltage_V": 24.0,
+    "peak_current_A": 17.2,
+    "bench_current_limit_A": 1.485,
+    "driver_phase_voltage_per_bus_volt": 0.57735,
+    "driver_phase_voltage_limit_V": null,
+    "controller_bench": "ESP32 FOC 20A (SimpleFOC 2.4.0, fw 1.3-micro)",
+    "controller_target": "Isla JD-1 (17.2 A continuous, 22.2 V 6S)"
+  },
+  "actuator_type": {
+    "gear_ratio": 54.5493,
+    "torque_constant": 1.3017,
+    "peak_torque": 22.06,
+    "no_load_speed": 14.3609,
+    "corner_speed": 9.5883,
+    "armature": 0.02352,
+    "frictionloss": 0.3277,
+    "damping": 0.1002,
+    "stiffness": 39.8,
+    "measured": [
+      "gear_ratio",
+      "armature",
+      "frictionloss",
+      "damping",
+      "stiffness"
+    ],
+    "calculated_from_measured_bemf": [
+      "torque_constant",
+      "peak_torque",
+      "no_load_speed",
+      "corner_speed"
+    ],
+    "note": "Bench-tested on ESP32 FOC 20A (SimpleFOC fw 1.3-micro) at 24.0 V with 1080p optical validation up to the 1.485 A inline current-sense limit. Torque constant K_out = 1.3017 N*m/A is derived from measured back-EMF Ke_out = 0.8678 V/(rad/s) (KV_meas = 346.5 RPM/V). Peak torque and 22.2 V (6S) speed envelope are scaled to the 17.2 A Isla JD-1 robot rating; bench ESP32 continuous speed ceiling is 6.69 rad/s. Low-load stiffness (39.8 N*m/rad) was measured at 0.65-1.88 N*m."
+  },
+  "not_measured": [
+    "high_torque_stall_above_1_45A_hardware_shunt_limit",
+    "thermal_rise_no_ntc_thermistors_fitted",
+    "external_load_cell_force_calibration"
+  ],
+  "values": [
+    {
+      "key": "gear_ratio",
+      "label": "Gear ratio",
+      "value": 54.5493,
+      "unit": ": 1",
+      "source": "measured",
+      "note": "Optical 3-revolution flat brass-insert check (nominal 54.5382:1, +0.020%)"
+    },
+    {
+      "key": "torque_constant",
+      "label": "Output torque constant",
+      "value": 1.3017,
+      "unit": "N\u00b7m/A",
+      "source": "calculated",
+      "note": "1.5 * Ke_out from measured back-EMF 0.8678 V/(rad/s) (KV_meas = 346.5 RPM/V)"
+    },
+    {
+      "key": "peak_torque",
+      "label": "Rated net stall torque (17.2 A)",
+      "value": 22.06,
+      "unit": "N\u00b7m",
+      "source": "calculated",
+      "note": "Projected at 17.2 A Isla JD-1 rating minus 0.33 N\u00b7m Coulomb friction; bench verified to 1.443 A (1.88 N\u00b7m em / 1.55 N\u00b7m net)"
+    },
+    {
+      "key": "no_load_speed",
+      "label": "No-load speed (22.2 V 6S)",
+      "value": 14.3609,
+      "unit": "rad/s",
+      "source": "calculated",
+      "note": "From measured back-EMF at 22.2 V SVPWM (15.53 rad/s at 24.0 V; 6.69 rad/s continuous on 7 kHz ESP32 bench)"
+    },
+    {
+      "key": "corner_speed",
+      "label": "Corner speed (22.2 V 6S, 17.2 A)",
+      "value": 9.5883,
+      "unit": "rad/s",
+      "source": "calculated",
+      "note": "From measured Ke_out and R_eff = 0.261 ohm"
+    },
+    {
+      "key": "armature",
+      "label": "Reflected inertia (armature)",
+      "value": 0.02352,
+      "unit": "kg\u00b7m\u00b2",
+      "source": "measured",
+      "note": "3-frequency sinusoidal swing (1.0/1.6/2.4 Hz), OLS mean 0.0233 kg\u00b7m\u00b2"
+    },
+    {
+      "key": "frictionloss",
+      "label": "Coulomb friction",
+      "value": 0.3277,
+      "unit": "N\u00b7m",
+      "source": "measured",
+      "note": "Bidirectional MT2 sweep (0.25-4.0 rad/s), 0.2517 A"
+    },
+    {
+      "key": "damping",
+      "label": "Viscous damping",
+      "value": 0.1002,
+      "unit": "N\u00b7m\u00b7s/rad",
+      "source": "measured",
+      "note": "Bidirectional MT2 sweep (0.25-4.0 rad/s), 0.0769 A/(rad/s)"
+    },
+    {
+      "key": "stiffness",
+      "label": "Low-load torsional stiffness",
+      "value": 39.8,
+      "unit": "N\u00b7m/rad",
+      "source": "measured",
+      "note": "0.65-1.88 N\u00b7m desk stall with optical housing-pitch separation"
+    }
+  ],
+  "extra": {
+    "envelopes": {
+      "24.0V_17.2A": {
+        "vbus_V": 24.0,
+        "current_limit_A": 17.2,
+        "resistance_ohm": 0.2614,
+        "svpwm_phase_peak_V": 13.856,
+        "no_load_speed_rad_s": 15.5313,
+        "no_load_speed_rpm": 148.31,
+        "corner_speed_rad_s": 10.7858,
+        "corner_speed_rpm": 103.0,
+        "em_stall_torque_Nm": 22.389,
+        "net_stall_torque_Nm": 22.062,
+        "peak_mech_power_W": 226.2,
+        "stall_copper_power_W": 85.65
+      },
+      "22.2V_6S_17.2A": {
+        "vbus_V": 22.2,
+        "current_limit_A": 17.2,
+        "resistance_ohm": 0.2614,
+        "svpwm_phase_peak_V": 12.817,
+        "no_load_speed_rad_s": 14.3609,
+        "no_load_speed_rpm": 137.14,
+        "corner_speed_rad_s": 9.5883,
+        "corner_speed_rpm": 91.56,
+        "em_stall_torque_Nm": 22.389,
+        "net_stall_torque_Nm": 22.062,
+        "peak_mech_power_W": 202.0,
+        "stall_copper_power_W": 85.65
+      },
+      "12.0V_17.2A": {
+        "vbus_V": 12.0,
+        "current_limit_A": 17.2,
+        "resistance_ohm": 0.2614,
+        "svpwm_phase_peak_V": 6.928,
+        "no_load_speed_rad_s": 7.7286,
+        "no_load_speed_rpm": 73.8,
+        "corner_speed_rad_s": 2.8022,
+        "corner_speed_rpm": 26.76,
+        "em_stall_torque_Nm": 22.389,
+        "net_stall_torque_Nm": 22.062,
+        "peak_mech_power_W": 66.0,
+        "stall_copper_power_W": 85.65
+      },
+      "24.0V_1.44A_bench": {
+        "vbus_V": 24.0,
+        "current_limit_A": 1.443,
+        "resistance_ohm": 0.2614,
+        "svpwm_phase_peak_V": 13.856,
+        "no_load_speed_rad_s": 15.5313,
+        "no_load_speed_rpm": 148.31,
+        "corner_speed_rad_s": 15.5325,
+        "corner_speed_rpm": 148.32,
+        "em_stall_torque_Nm": 1.878,
+        "net_stall_torque_Nm": 1.551,
+        "peak_mech_power_W": 6.0,
+        "stall_copper_power_W": 0.6
+      }
+    }
+  }
+}
