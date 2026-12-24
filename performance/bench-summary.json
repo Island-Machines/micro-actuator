@@ -5,7 +5,7 @@
     "motor": "BE4108 380KV BLDC (11 pole pairs)",
     "gearbox": "Two-stage planetary 7.385^2:1 = 54.538225:1",
     "controller_bench": "ESP32 FOC 20A (5437314A_P888_260708, IR2104 + INA240, 0.02 ohm inline shunts, fw 1.3-micro)",
-    "controller_robot_target": "Isla JD-1 (17.2 A continuous, 22.2 V 6S)",
+    "controller_robot_target": "Calculated for 17.2 A continuous, 22.2 V (6S)",
     "encoder": "DengFOC AS5047P 14-bit SPI absolute magnetic encoder (16384 CPR, 4 MHz SPI)",
     "bench_vbus_V": {
       "value": 24.0,
@@ -120,7 +120,7 @@
       "value": 22.062,
       "em_torque_Nm": 22.389,
       "tag": "CALC",
-      "note": "Projected at 17.2 A Isla JD-1 continuous current rating"
+      "note": "Projected at the 17.2 A continuous rating, less the friction measured without load. Friction that grows with load is not included, so this is an upper limit"
     },
     "motor_constant_output_Nm_per_sqrtW": {
       "value": 2.38,
