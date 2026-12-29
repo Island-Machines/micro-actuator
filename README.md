@@ -119,3 +119,5 @@ A fixed 1080p camera filmed the output, the housing screws and the test arm, so 
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+Building your own Micro actuator? Please name your workshop as the maker. You can credit Island Machines™ and describe compatibility with Luma-1™. Our [brand guidelines](https://github.com/Island-Machines/.github/blob/main/profile/README.md#brand-use) leave the MIT license unchanged.
